@@ -1,10 +1,9 @@
 'use strict';
 
 class ArcClock {
-
   constructor(config) {
     config = config || {};
-    let defaultConfig = this.getDefaultConfig();
+    const defaultConfig = this.getDefaultConfig();
 
     Object.keys(defaultConfig).forEach(function(key) {
       if (!config.hasOwnProperty(key)) {
@@ -15,7 +14,7 @@ class ArcClock {
     this.config = config;
 
     // Might as well figure out the actual dimension since they won't change
-    var max = d3.max([
+    const max = d3.max([
       config.centerRadius,
       config.hourInner,
       config.hourOuter,
@@ -27,8 +26,8 @@ class ArcClock {
       config.waveOuter + config.waveHeight
     ])
 
-    this.width = 2.0 * max + 0.15*max;
-    this.height = 2.0 * max + 0.15*max;
+    this.width = 2.0 * max + 0.15 * max;
+    this.height = 2.0 * max + 0.15 * max;
   }
 
 
@@ -78,7 +77,7 @@ class ArcClock {
   render(id) {
     let svg, center;
     let arcSecond, arcMinute, arcHour;
-    let config = this.config;
+    const config = this.config;
 
 
     svg = d3.select(id).append('svg')
@@ -266,13 +265,4 @@ class ArcClock {
     nextTick();
     setInterval(nextTick, 1000);
   }
-
-
-
 }
-
-
-
-
-
-
