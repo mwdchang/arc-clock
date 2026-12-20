@@ -195,9 +195,12 @@ class ArcClock {
       let _minutesStart = minutes2Radians(_minutes*60 + _seconds);
       let _hoursStart = hours2Radians(_hours * 60*60 + _minutes*60 + _seconds);
 
-      let dateStr = (_hours < 10? '0' + _hours : _hours) + ':' +
-        (now.getMinutes() < 10? '0' + now.getMinutes() : now.getMinutes()) + ':' +
-        (now.getSeconds() < 10? '0' + now.getSeconds() : now.getSeconds());
+      const dateStr = [
+        now.getHours() % 12 || 12,
+        now.getMinutes(),
+        now.getSeconds()
+      ].map(n => String(n).padStart(2, '0')).join(':');
+
 
       if (now.getSeconds() === 0) {
         svg.selectAll('.sec').style('opacity', 0.05);
